@@ -3,365 +3,741 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Buku Piutang · Toko Sayur THOYYIBA MUBAROKA</title>
+<meta name="description" content="Buku Piutang Toko Sayur THOYYIBA MUBAROKA, Kudus.">
 <link rel="icon" href="logo.png.jpeg" type="image/jpeg">
-<link rel="stylesheet" href="https://googleapis.com">
+<title>Piutang Thoyyiba Mubaroka</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
 :root {
-  --bg: #F3F6F2; --surface: #FFFFFF; --surface2: #E9EFE7; --fg: #18231B; --muted: #586B5E;
-  --line: #D4DFD3; --accent: #1E6B43; --accent-fg: #FFFFFF; --good: #1E6B43; --good-bg: #DDF0E4;
-  --warn: #9A5208; --warn-bg: #FBEED6; --bad: #B3261E; --bad-bg: #FBE3E0;
+  --bg: #F3F6F2; --surface: #FFFFFF; --surface2: #E9EFE8; --fg: #16221A; --muted: #586B5E;
+  --line: #D4DFD3; --accent: #1E6B43; --accent-fg: #FFFFFF;
+  --good: #1E6B43; --good-bg: #DCF0E2;
+  --warn: #9A5208; --warn-bg: #FBEED6;
+  --bad: #B3261E; --bad-bg: #FBE3E0;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.5; padding: 20px 16px 40px; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14.5px; line-height: 1.5; padding: 20px 16px 48px;
+}
 .wrap { max-width: 1120px; margin: 0 auto; }
-.brand { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
-.brand-left { display: flex; align-items: center; gap: 14px; }
-.brand img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--surface2); }
+
+.top-bar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img {
+  width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+  background: var(--surface2); border: 1px solid var(--line); flex-shrink: 0;
+}
 .brand-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; margin: 0; }
-.brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.45rem; margin: 2px 0; }
-.brand-addr { color: var(--muted); font-size: 0.82rem; margin: 0; }
-.sync-badge { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--good-bg); color: var(--good); }
+.brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.15; margin: 2px 0; }
+.brand-addr { color: var(--muted); font-size: 0.82rem; margin: 0; max-width: 48ch; }
+.top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.date-txt { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.sync-badge { font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 99px; background: var(--good-bg); color: var(--good); }
 .sync-badge.off { background: var(--warn-bg); color: var(--warn); }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-@media (max-width: 820px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.stat .k { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-.stat .v { font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; margin: 4px 0 2px; }
-.stat .s { font-size: 0.78rem; color: var(--muted); }
-.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-button { cursor: pointer; font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 8px 14px; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; margin-top: 18px;
+}
+@media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .stats { grid-template-columns: 1fr; } }
+.stat-box { padding-right: 12px; border-right: 1px solid var(--line); }
+.stat-box:last-child { border-right: 0; padding-right: 0; }
+@media (max-width: 780px) { .stat-box:nth-child(2) { border-right: 0; } }
+.stat-k { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.55rem; margin: 2px 0; }
+.stat-s { font-size: 0.78rem; color: var(--muted); }
+
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-top: 18px;
+}
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+button {
+  cursor: pointer; font: inherit; font-weight: 600; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  padding: 8px 14px; transition: 0.15s;
+}
+button:hover { background: var(--surface2); }
 button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-button.danger { color: var(--bad); border-color: #F3C6C3; background: var(--bad-bg); }
-button.icon { padding: 4px 9px; color: var(--muted); border: 0; background: transparent; font-size: 1.1rem; }
-.main-grid { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
-@media (max-width: 820px) { .main-grid { grid-template-columns: 1fr; } }
+button.primary:hover { opacity: 0.92; }
+button.danger { color: var(--bad); border-color: #f3c6c3; }
+button.danger:hover { background: var(--bad-bg); }
+button.icon { padding: 4px 9px; font-size: 0.85rem; color: var(--muted); border-color: transparent; background: transparent; }
+button.icon:hover { background: var(--bad-bg); color: var(--bad); }
+
+.tabs { display: flex; background: var(--surface2); padding: 3px; border-radius: 9px; border: 1px solid var(--line); }
+.tab-btn { border: 0; background: transparent; padding: 6px 14px; border-radius: 7px; font-size: 0.85rem; color: var(--muted); }
+.tab-btn.active { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+.main-grid { display: grid; grid-template-columns: 330px 1fr; gap: 18px; margin-top: 18px; align-items: start; }
+@media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-input, select, textarea { font: inherit; width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
-.tab { padding: 5px 11px; border-radius: 99px; font-size: 0.8rem; background: var(--surface2); border: 0; }
-.tab.active { background: var(--accent); color: var(--accent-fg); }
-.cust-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 8px; cursor: pointer; }
-.cust-item.active { border-color: var(--accent); background: #F1F8F4; }
-.badge { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-top: 3px; }
+
+.search-inp {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); font: inherit; margin-bottom: 10px;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pill {
+  padding: 5px 11px; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.cust-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; }
+.cust-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px;
+  cursor: pointer; background: var(--surface); transition: 0.12s;
+}
+.cust-item:hover { background: var(--bg); }
+.cust-item.selected { border-color: var(--accent); background: #F0F7F2; }
+.cust-name { font-weight: 700; font-size: 0.95rem; }
+.cust-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.cust-right { text-align: right; }
+.cust-bal { font-weight: 700; font-size: 0.92rem; }
+.badge { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; margin-top: 3px; }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.bad { background: var(--bad-bg); color: var(--bad); }
 .badge.good { background: var(--good-bg); color: var(--good); }
-.detail-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.detail-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
-.dbox { background: var(--bg); padding: 10px 12px; border-radius: 8px; }
-.dbox .k { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-.dbox .v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; margin-top: 2px; }
-.tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); gap: 10px; }
-.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-.modal { background: var(--surface); border-radius: 14px; padding: 20px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
-.field { margin-bottom: 12px; }
-.field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+.det-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.det-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; margin: 0; }
+.det-meta { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
+.det-bal-box { text-align: right; }
+.det-bal-k { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.det-bal-v { font-family: 'Space Grotesk', sans-serif; font-size: 1.65rem; font-weight: 700; }
+
+.det-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+@media (max-width: 500px) { .det-stats { grid-template-columns: 1fr; } }
+.ds-k { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.ds-v { font-weight: 700; font-size: 1.05rem; margin-top: 2px; }
+
+.det-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+
+.hist-title { font-weight: 700; font-size: 0.95rem; margin: 14px 0 2px; }
+.hist-hint { font-size: 0.78rem; color: var(--muted); margin: 0 0 12px; }
+.tx-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.tx-row:last-child { border-bottom: 0; }
+.tx-left { display: flex; align-items: flex-start; gap: 12px; }
+.tx-date { font-size: 0.8rem; color: var(--muted); min-width: 48px; padding-top: 2px; }
+.tx-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-right: 6px; }
+.tx-tag.utang { background: var(--warn-bg); color: var(--warn); }
+.tx-tag.bayar { background: var(--good-bg); color: var(--good); }
+.tx-desc { font-weight: 600; font-size: 0.9rem; }
+.tx-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.tx-right { display: flex; align-items: center; gap: 8px; text-align: right; }
+.tx-amt { font-weight: 700; font-size: 0.92rem; }
+.tx-amt.utang { color: var(--warn); }
+.tx-amt.bayar { color: var(--good); }
+.tx-bal { font-size: 0.76rem; color: var(--muted); }
+
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(15, 23, 18, 0.5);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+}
+.modal {
+  background: var(--surface); border-radius: 14px; padding: 20px; width: 100%; max-width: 430px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+.modal h3 { font-family: 'Space Grotesk', sans-serif; margin: 0 0 14px; font-size: 1.2rem; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.field input, .field select {
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--bg);
+}
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.empty { color: var(--muted); font-size: 0.88rem; padding: 16px 0; text-align: center; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="brand">
-    <div class="brand-left">
-      <img src="logo.png.jpeg" alt="Logo Thoyyiba Mubaroka" onerror="this.style.display='none'">
+  <header class="top-bar">
+    <div class="brand">
+      <img src="logo.png.jpeg" alt="Logo THOYYIBA MUBAROKA" onerror="this.style.display='none'">
       <div>
-        <p class="brand-sub">Buku Piutang · Toko Sayur</p>
-        <p class="brand-name">THOYYIBA MUBAROKA</p>
+        <p class="brand-sub">BUKU PIUTANG &middot; TOKO SAYUR</p>
+        <h1 class="brand-name">THOYYIBA MUBAROKA</h1>
         <p class="brand-addr">Jl. Pelajar Kacurejo, Banget, Kecamatan Kaliwungu, Kabupaten Kudus, Jawa Tengah 59332</p>
       </div>
     </div>
-    <div id="syncStatus" class="sync-badge off">Menghubungkan Cloud...</div>
+    <div class="top-right">
+      <div class="date-txt" id="todayTxt"></div>
+      <div id="syncStatus" class="sync-badge off">Menghubungkan Cloud...</div>
+    </div>
   </header>
 
-  <div class="stats">
-    <div class="stat"><div class="k">Total Piutang</div><div class="v" id="stTotal">Rp 0</div><div class="s" id="stTotalSub">dari 0 pelanggan</div></div>
-    <div class="stat"><div class="k">Pelanggan Berutang</div><div class="v" id="stBerutang">0</div><div class="s" id="stPelSub">dari 0 pelanggan</div></div>
-    <div class="stat"><div class="k">Lewat Jatuh Tempo</div><div class="v" id="stTempo">Rp 0</div><div class="s" id="stTempoSub">tidak ada yang terlambat</div></div>
-    <div class="stat"><div class="k">Dibayar Bulan Ini</div><div class="v" id="stBayar">Rp 0</div><div class="s" id="stBayarSub">0 pembayaran masuk</div></div>
-  </div>
+  <section class="stats">
+    <div class="stat-box">
+      <div class="stat-k">TOTAL PIUTANG</div>
+      <div class="stat-v" id="stTotal">Rp 0</div>
+      <div class="stat-s" id="stTotalSub">dari 0 pelanggan</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-k">PELANGGAN BERUTANG</div>
+      <div class="stat-v" id="stDebtor">0</div>
+      <div class="stat-s" id="stDebtorSub">dari 0 pelanggan terdaftar</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-k">LEWAT JATUH TEMPO</div>
+      <div class="stat-v" id="stOverdue">Rp 0</div>
+      <div class="stat-s" id="stOverdueSub">tidak ada yang terlambat</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-k">DIBAYAR BULAN INI</div>
+      <div class="stat-v" id="stPaid">Rp 0</div>
+      <div class="stat-s" id="stPaidSub">0 pembayaran masuk</div>
+    </div>
+  </section>
 
   <div class="toolbar">
     <div class="btn-group">
-      <button type="button" class="primary" id="btnUtang">+ Catat utang</button>
-      <button type="button" id="btnBayar">+ Terima pembayaran</button>
-      <button type="button" id="btnPelanggan">+ Pelanggan</button>
+      <button type="button" class="primary" id="btnAddUtang">+ Catat utang</button>
+      <button type="button" id="btnAddBayar">+ Terima pembayaran</button>
+      <button type="button" id="btnAddCust">+ Pelanggan</button>
     </div>
-    <div class="btn-group">
-      <button type="button" id="btnCsv">Unduh ringkasan (CSV)</button>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-view="pelanggan">Pelanggan</button>
+      <button type="button" class="tab-btn" data-view="riwayat">Riwayat</button>
     </div>
   </div>
 
-  <div class="main-grid">
+  <div id="viewPelanggan" class="main-grid">
     <div class="panel">
-      <input type="text" id="searchBox" placeholder="Cari nama atau nomor telepon...">
-      <div class="tabs">
-        <button type="button" class="tab active" data-filter="all">Semua</button>
-        <button type="button" class="tab" data-filter="debt">Berutang</button>
-        <button type="button" class="tab" data-filter="overdue">Lewat tempo</button>
-        <button type="button" class="tab" data-filter="paid">Lunas</button>
+      <input type="text" id="searchInp" class="search-inp" placeholder="Cari nama atau nomor telepon">
+      <div class="pills">
+        <button type="button" class="pill active" data-filter="semua">Semua</button>
+        <button type="button" class="pill" data-filter="berutang">Berutang</button>
+        <button type="button" class="pill" data-filter="lewat">Lewat tempo</button>
+        <button type="button" class="pill" data-filter="lunas">Lunas</button>
       </div>
-      <div id="custList"></div>
+      <div id="custList" class="cust-list"></div>
+      <div style="margin-top:14px">
+        <button type="button" id="btnExportCsv" style="width:100%">Unduh ringkasan (CSV)</button>
+      </div>
     </div>
+
     <div class="panel" id="detailPanel">
-      <p style="color:var(--muted);margin:0;">Pilih pelanggan di sebelah kiri atau klik <b>+ Catat utang</b> untuk memulai.</p>
+      <div class="empty">Pilih pelanggan di sebelah kiri atau klik <b>+ Catat utang</b> untuk memulai.</div>
     </div>
   </div>
-</div>
-<div class="modal-bg" id="modalBg" hidden>
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 id="modalTitle" style="margin:0;">Form</h3>
-      <button type="button" class="icon" id="modalClose">×</button>
+
+  <div id="viewRiwayat" class="panel" style="margin-top:18px" hidden>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px">
+      <h2 style="margin:0; font-size:1.1rem">Semua Riwayat Transaksi (Cloud)</h2>
+      <div class="pills" style="margin:0">
+        <button type="button" class="pill active" data-hfilter="semua">Semua</button>
+        <button type="button" class="pill" data-hfilter="utang">Utang</button>
+        <button type="button" class="pill" data-hfilter="bayar">Pembayaran</button>
+      </div>
     </div>
-    <div id="modalBody"></div>
+    <div id="allHistoryList"></div>
+  </div>
+</div>
+
+<div id="modalBg" class="modal-bg" hidden>
+  <div class="modal">
+    <h3 id="modalTitle">Judul</h3>
+    <form id="modalForm">
+      <div id="modalFields"></div>
+      <div class="modal-foot">
+        <button type="button" id="btnModalCancel">Batal</button>
+        <button type="submit" class="primary" id="btnModalSave">Simpan ke Cloud</button>
+      </div>
+    </form>
   </div>
 </div>
 
 <script>
-(async function () {
-  const SUPABASE_URL = 'https://supabase.co';
+(function () {
+  const SUPABASE_URL = 'https://pwliesolqfgxjatoltqh.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3bGllc29scWZneGphdG9sdHFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTcwODQsImV4cCI6MjExMjE5MzA4NH0.cUPQy0pP11LEe0ktEun_of1Yg-oC0-pjEpKRJj7LNq4';
-  const HEADERS = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+  const REST_URL = SUPABASE_URL + '/rest/v1/piutang_transaksi';
+
+  const HEADERS = {
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=representation'
+  };
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const rp = n => 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.abs(n || 0));
-  const todayStr = () => new Date().toISOString().slice(0, 10);
-  const fmtDate = d => !d ? '-' : new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  const nf = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+  const rp = n => 'Rp ' + nf.format(Math.round(n || 0));
 
-  let rawRows = [], selectedName = null, filterMode = 'all', isBusy = false;
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+  const fmtDateShort = iso => {
+    if (!iso) return '';
+    const d = new Date(iso + 'T00:00:00');
+    return isNaN(d) ? iso : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  };
+  $('todayTxt').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-  async function syncData() {
+  let rawRows = [];
+  let selectedNama = null;
+  let filterStatus = 'semua';
+  let filterHist = 'semua';
+  let isBusy = false;
+
+  async function apiGet() {
+    const res = await fetch(REST_URL + '?select=*&order=id.asc', { headers: HEADERS, cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }
+  async function apiPost(payload) {
+    const res = await fetch(REST_URL, { method: 'POST', headers: HEADERS, body: JSON.stringify(payload) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }
+  async function apiPatch(filter, payload) {
+    const res = await fetch(REST_URL + '?' + filter, { method: 'PATCH', headers: HEADERS, body: JSON.stringify(payload) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  }
+  async function apiDelete(filter) {
+    const res = await fetch(REST_URL + '?' + filter, { method: 'DELETE', headers: HEADERS });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  }
+
+  function setStatus(ok, msg) {
+    const b = $('syncStatus');
+    b.textContent = msg;
+    b.className = ok ? 'sync-badge' : 'sync-badge off';
+  }
+
+  async function syncCloud() {
     if (isBusy) return;
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/piutang_transaksi?select=*&order=id.desc`, { headers: HEADERS, cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      rawRows = await res.json();
-      $('syncStatus').textContent = '● Cloud Aktif (Sinkron)';
-      $('syncStatus').className = 'sync-badge';
+      const rows = await apiGet();
+      rawRows = rows;
+      setStatus(true, '\u25CF Cloud Aktif (Sinkron)');
       renderAll();
     } catch (e) {
-      $('syncStatus').textContent = 'Menghubungkan Cloud...';
-      $('syncStatus').className = 'sync-badge off';
+      setStatus(false, 'Menghubungkan Cloud...');
     }
   }
 
-  function getCustomers() {
+  function buildCustomers() {
     const map = {};
-    const today = todayStr();
+    const today = todayISO();
+
     rawRows.forEach(r => {
       const key = (r.nama || '').trim();
       if (!key) return;
-      if (!map[key]) map[key] = { nama: key, no_hp: r.no_hp || '', alamat: '', utang: 0, bayar: 0, overdue: 0, nearestTempo: '', lastDate: r.tanggal, txs: [] };
-      const c = map[key];
-      if (r.no_hp && !c.no_hp) c.no_hp = r.no_hp;
-      if (r.tipe === 'INFO' && r.keterangan) c.alamat = r.keterangan;
-      if (r.tipe === 'UTANG') {
-        c.utang += Number(r.nominal) || 0;
-        if (r.jatuh_tempo && (!c.nearestTempo || r.jatuh_tempo < c.nearestTempo)) c.nearestTempo = r.jatuh_tempo;
-      } else if (r.tipe === 'BAYAR') {
-        c.bayar += Number(r.nominal) || 0;
+      if (!map[key]) {
+        map[key] = {
+          nama: key,
+          no_hp: r.no_hp || '',
+          alamat: '',
+          totalUtang: 0,
+          totalBayar: 0,
+          txs: []
+        };
       }
-      if (r.tanggal > c.lastDate) c.lastDate = r.tanggal;
-      c.txs.push(r);
+      if (r.no_hp) map[key].no_hp = r.no_hp;
+      if (r.tipe === 'profil' && r.keterangan) map[key].alamat = r.keterangan;
+      if (r.tipe === 'utang') map[key].totalUtang += Number(r.nominal) || 0;
+      if (r.tipe === 'bayar') map[key].totalBayar += Number(r.nominal) || 0;
+      map[key].txs.push(r);
     });
+
     return Object.values(map).map(c => {
-      c.saldo = Math.max(0, c.utang - c.bayar);
-      c.isOverdue = c.saldo > 0 && c.nearestTempo && c.nearestTempo < today;
+      c.saldo = Math.max(0, c.totalUtang - c.totalBayar);
+      let remPaid = c.totalBayar;
+      let overdueAmt = 0;
+      let nextTempo = null;
+      let hasOverdue = false;
+
+      const utangList = c.txs.filter(t => t.tipe === 'utang');
+      utangList.forEach(u => {
+        const nom = Number(u.nominal) || 0;
+        const paidForThis = Math.min(nom, remPaid);
+        remPaid -= paidForThis;
+        u._sisa = nom - paidForThis;
+        if (u._sisa > 0 && u.jatuh_tempo) {
+          if (!nextTempo || u.jatuh_tempo < nextTempo) nextTempo = u.jatuh_tempo;
+          if (u.jatuh_tempo < today) {
+            hasOverdue = true;
+            overdueAmt += u._sisa;
+          }
+        }
+      });
+
+      let running = 0;
+      c.txs.forEach(t => {
+        if (t.tipe === 'utang') running += Number(t.nominal) || 0;
+        if (t.tipe === 'bayar') running = Math.max(0, running - (Number(t.nominal) || 0));
+        t._saldoAfter = running;
+      });
+
+      const realTxs = c.txs.filter(t => t.tipe !== 'profil');
+      const lastTx = realTxs[realTxs.length - 1];
+      c.lastDate = lastTx ? lastTx.tanggal : '';
+      c.overdueAmt = overdueAmt;
+      c.nextTempo = nextTempo;
+      c.hasOverdue = hasOverdue;
       return c;
     });
   }
 
   function renderAll() {
-    const custs = getCustomers();
-    const curMonth = todayStr().slice(0, 7);
-    let totPiutang = 0, totBerutang = 0, totOverdue = 0, cntOverdue = 0, totBayarBln = 0, cntBayarBln = 0;
+    const custs = buildCustomers();
+    const q = $('searchInp').value.trim().toLowerCase();
+    const curMonth = todayISO().slice(0, 7);
 
+    let totalPiutang = 0, debtorCount = 0, totalOverdue = 0, overdueCusts = 0, paidMonth = 0, paidCount = 0;
     custs.forEach(c => {
-      totPiutang += c.saldo;
-      if (c.saldo > 0) totBerutang++;
-      if (c.isOverdue) { totOverdue += c.saldo; cntOverdue++; }
+      totalPiutang += c.saldo;
+      if (c.saldo > 0) debtorCount++;
+      totalOverdue += c.overdueAmt;
+      if (c.hasOverdue) overdueCusts++;
     });
     rawRows.forEach(r => {
-      if (r.tipe === 'BAYAR' && (r.tanggal || '').startsWith(curMonth)) {
-        totBayarBln += Number(r.nominal) || 0;
-        cntBayarBln++;
+      if (r.tipe === 'bayar' && (r.tanggal || '').startsWith(curMonth)) {
+        paidMonth += Number(r.nominal) || 0;
+        paidCount++;
       }
     });
 
-    $('stTotal').textContent = rp(totPiutang);
-    $('stTotalSub').textContent = `dari ${totBerutang} pelanggan`;
-    $('stBerutang').textContent = totBerutang;
-    $('stPelSub').textContent = `dari ${custs.length} pelanggan terdaftar`;
-    $('stTempo').textContent = rp(totOverdue);
-    $('stTempoSub').textContent = cntOverdue ? `${cntOverdue} pelanggan terlambat` : 'tidak ada yang terlambat';
-    $('stBayar').textContent = rp(totBayarBln);
-    $('stBayarSub').textContent = `${cntBayarBln} pembayaran masuk`;
+    $('stTotal').textContent = rp(totalPiutang);
+    $('stTotalSub').textContent = `dari ${debtorCount} pelanggan`;
+    $('stDebtor').textContent = debtorCount;
+    $('stDebtorSub').textContent = `dari ${custs.length} pelanggan terdaftar`;
+    $('stOverdue').textContent = rp(totalOverdue);
+    $('stOverdueSub').textContent = overdueCusts ? `${overdueCusts} pelanggan terlambat` : 'tidak ada yang terlambat';
+    $('stPaid').textContent = rp(paidMonth);
+    $('stPaidSub').textContent = `${paidCount} pembayaran masuk`;
 
-    const q = $('searchBox').value.toLowerCase();
     const filtered = custs.filter(c => {
-      const matchText = c.nama.toLowerCase().includes(q) || (c.no_hp || '').includes(q);
-      if (!matchText) return false;
-      if (filterMode === 'debt') return c.saldo > 0;
-      if (filterMode === 'overdue') return c.isOverdue;
-      if (filterMode === 'paid') return c.saldo === 0;
+      const matchQ = !q || c.nama.toLowerCase().includes(q) || (c.no_hp || '').includes(q);
+      if (!matchQ) return false;
+      if (filterStatus === 'berutang') return c.saldo > 0;
+      if (filterStatus === 'lewat') return c.hasOverdue;
+      if (filterStatus === 'lunas') return c.saldo === 0;
       return true;
     });
 
-    const list = $('custList');
+    if (!selectedNama && filtered.length > 0) selectedNama = filtered[0].nama;
+    if (selectedNama && !custs.some(c => c.nama === selectedNama)) selectedNama = filtered[0] ? filtered[0].nama : null;
+
+    const listEl = $('custList');
     if (!filtered.length) {
-      list.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">Belum ada data pelanggan.</p>';
+      listEl.innerHTML = '<div class="empty">Tidak ada pelanggan pada filter ini.</div>';
     } else {
-      list.innerHTML = filtered.map(c => {
-        const bClass = c.isOverdue ? 'bad' : (c.saldo > 0 ? 'warn' : 'good');
-        const bText = c.saldo === 0 ? 'Lunas' : (c.nearestTempo ? 'Tempo ' + fmtDate(c.nearestTempo) : 'Berutang');
-        return `<div class="cust-item ${selectedName === c.nama ? 'active' : ''}" data-nama="${esc(c.nama)}">
-          <div><div style="font-weight:600;">${esc(c.nama)}</div><div style="font-size:0.78rem;color:var(--muted);">Terakhir ${fmtDate(c.lastDate)}</div></div>
-          <div style="text-align:right;"><div style="font-weight:700;">${rp(c.saldo)}</div><span class="badge ${bClass}">${bText}</span></div>
+      listEl.innerHTML = filtered.map(c => {
+        let badge = '';
+        if (c.saldo === 0) badge = '<span class="badge good">Lunas</span>';
+        else if (c.hasOverdue) badge = `<span class="badge bad">Lewat ${fmtDateShort(c.nextTempo)}</span>`;
+        else if (c.nextTempo) badge = `<span class="badge warn">Tempo ${fmtDateShort(c.nextTempo)}</span>`;
+
+        return `<div class="cust-item ${c.nama === selectedNama ? 'selected' : ''}" data-nama="${esc(c.nama)}">
+          <div>
+            <div class="cust-name">${esc(c.nama)}</div>
+            <div class="cust-sub">${c.lastDate ? 'Terakhir ' + fmtDateShort(c.lastDate) : 'Belum ada transaksi'}</div>
+          </div>
+          <div class="cust-right">
+            <div class="cust-bal">${rp(c.saldo)}</div>
+            ${badge}
+          </div>
         </div>`;
       }).join('');
-      list.querySelectorAll('.cust-item').forEach(el => el.addEventListener('click', () => { selectedName = el.dataset.nama; renderAll(); }));
+
+      listEl.querySelectorAll('.cust-item').forEach(el => {
+        el.addEventListener('click', () => { selectedNama = el.dataset.nama; renderAll(); });
+      });
     }
 
-    const active = custs.find(c => c.nama === selectedName);
+    const sel = custs.find(c => c.nama === selectedNama);
     const det = $('detailPanel');
-    if (!active) {
-      det.innerHTML = '<p style="color:var(--muted);margin:0;">Pilih pelanggan di sebelah kiri atau klik <b>+ Catat utang</b> untuk memulai.</p>';
-      return;
+    if (!sel) {
+      det.innerHTML = '<div class="empty">Pilih pelanggan di sebelah kiri atau klik <b>+ Catat utang</b> untuk memulai.</div>';
+    } else {
+      let badgeDet = '';
+      if (sel.saldo === 0) badgeDet = '<span class="badge good">Lunas</span>';
+      else if (sel.hasOverdue) badgeDet = `<span class="badge bad">Lewat tempo ${fmtDateShort(sel.nextTempo)}</span>`;
+      else if (sel.nextTempo) badgeDet = `<span class="badge warn">Tempo ${fmtDateShort(sel.nextTempo)}</span>`;
+
+      const visibleTxs = sel.txs.filter(t => t.tipe !== 'profil').slice().reverse();
+      const txHtml = !visibleTxs.length
+        ? '<div class="empty">Belum ada catatan utang atau pembayaran.</div>'
+        : visibleTxs.map(t => {
+            const isU = t.tipe === 'utang';
+            const sub = isU
+              ? `${t._sisa > 0 ? 'Sisa ' + rp(t._sisa) : 'Lunas'}${t.jatuh_tempo ? ' &middot; Tempo ' + fmtDateShort(t.jatuh_tempo) : ''}`
+              : (t.jatuh_tempo || 'Tunai');
+            return `<div class="tx-row">
+              <div class="tx-left">
+                <div class="tx-date">${fmtDateShort(t.tanggal)}</div>
+                <div>
+                  <div class="tx-desc"><span class="tx-tag ${isU ? 'utang' : 'bayar'}">${isU ? 'Utang' : 'Bayar'}</span>${esc(t.keterangan || (isU ? 'Belanja sayur' : 'Pembayaran'))}</div>
+                  <div class="tx-sub">${sub}</div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div>
+                  <div class="tx-amt ${isU ? 'utang' : 'bayar'}">${isU ? '+' : '-'}${rp(t.nominal)}</div>
+                  <div class="tx-bal">Saldo ${rp(t._saldoAfter)}</div>
+                </div>
+                <button type="button" class="icon" data-deltx="${t.id}" title="Hapus catatan">&times;</button>
+              </div>
+            </div>`;
+          }).join('');
+
+      det.innerHTML = `
+        <div class="det-head">
+          <div>
+            <h2 class="det-title">${esc(sel.nama)}</h2>
+            <div class="det-meta">${esc(sel.no_hp || 'Tanpa no. HP')}${sel.alamat ? ' &middot; ' + esc(sel.alamat) : ''}</div>
+          </div>
+          <div class="det-bal-box">
+            <div class="det-bal-k">SALDO PIUTANG</div>
+            <div class="det-bal-v">${rp(sel.saldo)}</div>
+            ${badgeDet}
+          </div>
+        </div>
+        <div class="det-stats">
+          <div><div class="ds-k">TOTAL UTANG</div><div class="ds-v">${rp(sel.totalUtang)}</div></div>
+          <div><div class="ds-k">SUDAH DIBAYAR</div><div class="ds-v">${rp(sel.totalBayar)}</div></div>
+          <div><div class="ds-k">LEWAT TEMPO</div><div class="ds-v">${rp(sel.overdueAmt)}</div></div>
+        </div>
+        <div class="det-actions">
+          <button type="button" class="primary" id="detUtang">+ Catat utang</button>
+          <button type="button" id="detBayar">+ Terima pembayaran</button>
+          <button type="button" id="detWa">Ingatkan lewat WhatsApp</button>
+        </div>
+        <div class="hist-title">Riwayat</div>
+        <p class="hist-hint">Pembayaran dihitung untuk utang paling lama lebih dulu.</p>
+        <div>${txHtml}</div>
+        <div class="det-actions" style="border-bottom:0; padding-bottom:0; margin-top:8px">
+          <button type="button" id="detEdit">Ubah data pelanggan</button>
+          <button type="button" class="danger" id="detDel">Hapus pelanggan</button>
+        </div>`;
+
+      $('detUtang').addEventListener('click', () => openModal('utang', sel));
+      $('detBayar').addEventListener('click', () => openModal('bayar', sel));
+      $('detEdit').addEventListener('click', () => openModal('edit', sel));
+      $('detWa').addEventListener('click', () => sendWhatsApp(sel));
+      $('detDel').addEventListener('click', async () => {
+        if (!confirm(`Hapus semua data piutang milik ${sel.nama} dari Cloud?`)) return;
+        isBusy = true;
+        try {
+          await apiDelete('nama=eq.' + encodeURIComponent(sel.nama));
+          selectedNama = null;
+        } finally {
+          isBusy = false;
+          await syncCloud();
+        }
+      });
+      det.querySelectorAll('[data-deltx]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Hapus catatan transaksi ini dari Cloud?')) return;
+          isBusy = true;
+          try {
+            await apiDelete('id=eq.' + btn.dataset.deltx);
+          } finally {
+            isBusy = false;
+            await syncCloud();
+          }
+        });
+      });
     }
 
-    const txs = active.txs.filter(t => t.tipe === 'UTANG' || t.tipe === 'BAYAR');
-    det.innerHTML = `
-      <div class="detail-head">
-        <div>
-          <h2 style="margin:0;font-size:1.35rem;">${esc(active.nama)}</h2>
-          <div style="color:var(--muted);font-size:0.85rem;">${esc(active.no_hp || 'Tanpa No HP')} ${active.alamat ? '· ' + esc(active.alamat) : ''}</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:0.72rem;font-weight:700;color:var(--muted);">SALDO PIUTANG</div>
-          <div style="font-size:1.5rem;font-weight:700;color:var(--accent);">${rp(active.saldo)}</div>
-        </div>
-      </div>
-      <div class="detail-boxes">
-        <div class="dbox"><div class="k">Total Utang</div><div class="v">${rp(active.utang)}</div></div>
-        <div class="dbox"><div class="k">Sudah Dibayar</div><div class="v">${rp(active.bayar)}</div></div>
-        <div class="dbox"><div class="k">Jatuh Tempo</div><div class="v">${fmtDate(active.nearestTempo)}</div></div>
-      </div>
-      <div class="btn-group" style="margin-bottom:16px;">
-        <button type="button" class="primary" id="detUtang">+ Catat utang</button>
-        <button type="button" id="detBayar">+ Terima pembayaran</button>
-        <button type="button" id="detWa">Ingatkan lewat WhatsApp</button>
-      </div>
-      <h3 style="margin:0 0 8px;font-size:0.95rem;">Riwayat Transaksi</h3>
-      <div>${txs.length ? txs.map(t => `
-        <div class="tx-row">
-          <div>
-            <span class="badge ${t.tipe === 'BAYAR' ? 'good' : 'warn'}">${t.tipe === 'BAYAR' ? 'Bayar' : 'Utang'}</span>
-            <b style="margin-left:6px;">${esc(t.keterangan || '-')}</b>
-            <div style="font-size:0.78rem;color:var(--muted);">${fmtDate(t.tanggal)} ${t.jatuh_tempo ? '· Tempo ' + fmtDate(t.jatuh_tempo) : ''}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <b style="color:${t.tipe === 'BAYAR' ? 'var(--good)' : 'var(--fg)'};">${t.tipe === 'BAYAR' ? '-' : '+'}${rp(t.nominal)}</b>
-            <button type="button" class="icon" data-deltx="${t.id}">×</button>
-          </div>
-        </div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem;">Belum ada riwayat transaksi.</p>'}
-      </div>
-      <div class="btn-group" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);">
-        <button type="button" id="detEdit">Ubah data pelanggan</button>
-        <button type="button" class="danger" id="detDel">Hapus pelanggan</button>
-      </div>`;
+    const allTxs = rawRows.filter(r => r.tipe !== 'profil' && (filterHist === 'semua' || r.tipe === filterHist)).slice().reverse();
+    $('allHistoryList').innerHTML = !allTxs.length
+      ? '<div class="empty">Belum ada riwayat transaksi.</div>'
+      : allTxs.map(t => {
+          const isU = t.tipe === 'utang';
+          return `<div class="tx-row">
+            <div class="tx-left">
+              <div class="tx-date">${fmtDateShort(t.tanggal)}</div>
+              <div>
+                <div class="tx-desc"><span class="tx-tag ${isU ? 'utang' : 'bayar'}">${isU ? 'Utang' : 'Bayar'}</span>${esc(t.nama)} &mdash; ${esc(t.keterangan || '')}</div>
+                <div class="tx-sub">${isU ? (t.jatuh_tempo ? 'Jatuh tempo ' + fmtDateShort(t.jatuh_tempo) : 'Tanpa jatuh tempo') : (t.jatuh_tempo || 'Tunai')}</div>
+              </div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amt ${isU ? 'utang' : 'bayar'}">${isU ? '+' : '-'}${rp(t.nominal)}</div>
+            </div>
+          </div>`;
+        }).join('');
+  }
 
-    $('detUtang').onclick = () => openTxModal('UTANG', active.nama);
-    $('detBayar').onclick = () => openTxModal('BAYAR', active.nama);
-    $('detWa').onclick = () => {
-      let hp = (active.no_hp || '').replace(/\D/g, '');
-      if (hp.startsWith('0')) hp = '62' + hp.slice(1);
-      if (!hp) return alert('Nomor WhatsApp pelanggan belum diisi. Klik "Ubah data pelanggan" untuk mengisi nomor HP.');
-      const msg = `Halo Kak ${active.nama},\nKami dari *Toko Sayur THOYYIBA MUBAROKA* (Kaliwungu, Kudus) ingin menginformasikan rincian catatan piutang Kakak:\n\n• Total Utang: ${rp(active.utang)}\n• Sudah Dibayar: ${rp(active.bayar)}\n• *Sisa Saldo Piutang: ${rp(active.saldo)}*\n• Jatuh Tempo: ${fmtDate(active.nearestTempo)}\n\nTerima kasih banyak atas langganannya \uD83D\uDE4F`;
-      window.open(`https://wa.me{hp}?text=${encodeURIComponent(msg)}`, '_blank');
-    };
-    det.querySelectorAll('[data-deltx]').forEach(b => b.onclick = async () => {
-      if (!confirm('Hapus transaksi ini?')) return;
-      isBusy = true;
-      await fetch(`${SUPABASE_URL}/rest/v1/piutang_transaksi?id=eq.${b.dataset.deltx}`, { method: 'DELETE', headers: HEADERS });
+  function sendWhatsApp(c) {
+    let hp = (c.no_hp || '').replace(/[^0-9]/g, '');
+    if (hp.startsWith('0')) hp = '62' + hp.slice(1);
+    if (!hp) { alert('Nomor HP pelanggan belum diisi. Klik "Ubah data pelanggan" untuk mengisi nomor WhatsApp.'); return; }
+    const teks =
+      `Halo Kak *${c.nama}*,\n` +
+      `Kami dari *Toko Sayur THOYYIBA MUBAROKA* (Kaliwungu, Kudus) ingin menginformasikan rincian catatan piutang Kakak:\n\n` +
+      `\u2022 Total Utang: ${rp(c.totalUtang)}\n` +
+      `\u2022 Sudah Dibayar: ${rp(c.totalBayar)}\n` +
+      `\u2022 *Sisa Saldo Piutang: ${rp(c.saldo)}*\n` +
+      (c.nextTempo ? `\u2022 Jatuh Tempo: ${fmtDateShort(c.nextTempo)}\n` : '') +
+      `\nTerima kasih banyak atas langganannya \uD83D\uDE4F`;
+    window.open('https://wa.me/' + hp + '?text=' + encodeURIComponent(teks), '_blank');
+  }
+
+  let modalMode = '';
+  let modalCust = null;
+
+  function openModal(mode, cust) {
+    modalMode = mode;
+    modalCust = cust || null;
+    const f = $('modalFields');
+    const custs = buildCustomers();
+    const opts = custs.map(c => `<option value="${esc(c.nama)}" ${cust && c.nama === cust.nama ? 'selected' : ''}>${esc(c.nama)}</option>`).join('');
+
+    if (mode === 'utang') {
+      $('modalTitle').textContent = 'Catat Utang Baru';
+      f.innerHTML = `
+        <div class="field"><label>Nama Pelanggan</label><input list="dlCust" id="mNama" required value="${cust ? esc(cust.nama) : ''}" placeholder="Ketik atau pilih nama"><datalist id="dlCust">${opts}</datalist></div>
+        <div class="field"><label>No. WhatsApp / HP</label><input type="text" id="mHp" value="${cust ? esc(cust.no_hp) : ''}" placeholder="08..."></div>
+        <div class="field"><label>Nominal Utang (Rp)</label><input type="number" id="mNom" required min="1" placeholder="Contoh: 150000"></div>
+        <div class="field"><label>Keterangan Barang</label><input type="text" id="mKet" required placeholder="Contoh: Cabai rawit 2 kg, Kol 5 kg"></div>
+        <div class="field"><label>Tanggal Transaksi</label><input type="date" id="mTgl" required value="${todayISO()}"></div>
+        <div class="field"><label>Jatuh Tempo (Opsional)</label><input type="date" id="mTempo"></div>`;
+    } else if (mode === 'bayar') {
+      $('modalTitle').textContent = 'Terima Pembayaran';
+      f.innerHTML = `
+        <div class="field"><label>Nama Pelanggan</label><input list="dlCust" id="mNama" required value="${cust ? esc(cust.nama) : ''}" placeholder="Pilih pelanggan"><datalist id="dlCust">${opts}</datalist></div>
+        <div class="field"><label>Nominal Pembayaran (Rp)</label><input type="number" id="mNom" required min="1" value="${cust && cust.saldo > 0 ? cust.saldo : ''}"></div>
+        <div class="field"><label>Metode Pembayaran</label><select id="mMetode"><option value="Tunai">Tunai</option><option value="QRIS">QRIS</option><option value="Transfer Bank">Transfer Bank</option></select></div>
+        <div class="field"><label>Catatan</label><input type="text" id="mKet" value="Cicilan / Pelunasan"></div>
+        <div class="field"><label>Tanggal Bayar</label><input type="date" id="mTgl" required value="${todayISO()}"></div>`;
+    } else if (mode === 'pelanggan') {
+      $('modalTitle').textContent = 'Tambah Pelanggan Baru';
+      f.innerHTML = `
+        <div class="field"><label>Nama Pelanggan</label><input type="text" id="mNama" required placeholder="Nama lengkap"></div>
+        <div class="field"><label>No. WhatsApp / HP</label><input type="text" id="mHp" placeholder="08..."></div>
+        <div class="field"><label>Alamat / Desa</label><input type="text" id="mAlamat" placeholder="Contoh: Loram Wetan"></div>`;
+    } else if (mode === 'edit' && cust) {
+      $('modalTitle').textContent = 'Ubah Data Pelanggan';
+      f.innerHTML = `
+        <div class="field"><label>Nama Pelanggan</label><input type="text" id="mNama" required value="${esc(cust.nama)}"></div>
+        <div class="field"><label>No. WhatsApp / HP</label><input type="text" id="mHp" value="${esc(cust.no_hp)}"></div>
+        <div class="field"><label>Alamat / Desa</label><input type="text" id="mAlamat" value="${esc(cust.alamat)}"></div>`;
+    }
+    $('modalBg').hidden = false;
+  }
+
+  $('btnModalCancel').addEventListener('click', () => $('modalBg').hidden = true);
+  $('modalForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('btnModalSave');
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    isBusy = true;
+    try {
+      const nama = $('mNama').value.trim();
+      if (modalMode === 'utang') {
+        const existing = buildCustomers().find(c => c.nama.toLowerCase() === nama.toLowerCase());
+        const hp = $('mHp').value.trim() || (existing ? existing.no_hp : '');
+        await apiPost([{
+          nama, no_hp: hp, tipe: 'utang',
+          nominal: Number($('mNom').value),
+          tanggal: $('mTgl').value,
+          jatuh_tempo: $('mTempo').value || '',
+          keterangan: $('mKet').value.trim()
+        }]);
+        selectedNama = nama;
+      } else if (modalMode === 'bayar') {
+        const existing = buildCustomers().find(c => c.nama.toLowerCase() === nama.toLowerCase());
+        await apiPost([{
+          nama, no_hp: existing ? existing.no_hp : '', tipe: 'bayar',
+          nominal: Number($('mNom').value),
+          tanggal: $('mTgl').value,
+          jatuh_tempo: $('mMetode').value,
+          keterangan: $('mKet').value.trim()
+        }]);
+        selectedNama = nama;
+      } else if (modalMode === 'pelanggan') {
+        await apiPost([{
+          nama, no_hp: $('mHp').value.trim(), tipe: 'profil',
+          nominal: 0, tanggal: todayISO(), jatuh_tempo: '',
+          keterangan: $('mAlamat').value.trim()
+        }]);
+        selectedNama = nama;
+      } else if (modalMode === 'edit' && modalCust) {
+        const hp = $('mHp').value.trim();
+        const alamat = $('mAlamat').value.trim();
+        await apiPatch('nama=eq.' + encodeURIComponent(modalCust.nama), { nama, no_hp: hp });
+        const profRow = modalCust.txs.find(t => t.tipe === 'profil');
+        if (profRow) {
+          await apiPatch('id=eq.' + profRow.id, { nama, no_hp: hp, keterangan: alamat });
+        } else {
+          await apiPost([{ nama, no_hp: hp, tipe: 'profil', nominal: 0, tanggal: todayISO(), jatuh_tempo: '', keterangan: alamat }]);
+        }
+        selectedNama = nama;
+      }
+      $('modalBg').hidden = true;
+    } catch (err) {
+      alert('Gagal menyimpan ke Cloud. Pastikan tabel piutang_transaksi sudah dibuat di Supabase.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Simpan ke Cloud';
       isBusy = false;
-      syncData();
+      await syncCloud();
+    }
+  });
+
+  $('btnAddUtang').addEventListener('click', () => openModal('utang', buildCustomers().find(c => c.nama === selectedNama)));
+  $('btnAddBayar').addEventListener('click', () => openModal('bayar', buildCustomers().find(c => c.nama === selectedNama)));
+  $('btnAddCust').addEventListener('click', () => openModal('pelanggan'));
+  $('searchInp').addEventListener('input', renderAll);
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const v = btn.dataset.view;
+      $('viewPelanggan').hidden = v !== 'pelanggan';
+      $('viewRiwayat').hidden = v !== 'riwayat';
     });
-    $('detEdit').onclick = () => openCustModal(active);
-    $('detDel').onclick = async () => {
-      if (!confirm(`Hapus semua data dan riwayat ${active.nama}?`)) return;
-      isBusy = true;
-      const ids = active.txs.map(t => t.id).join(',');
-      if (ids) await fetch(`${SUPABASE_URL}/rest/v1/piutang_transaksi?id=in.(${ids})`, { method: 'DELETE', headers: HEADERS });
-selectedName = null;
-isBusy = false;
-syncData();
-};
-}
-function openModal(title, html) {
-$('modalTitle').textContent = title;
-$('modalBody').innerHTML = html;
-$('modalBg').hidden = false;
-}
-$('modalClose').onclick = () => $('modalBg').hidden = true;
-function openCustModal(existing) {
-openModal(existing ? 'Ubah Data Pelanggan' : 'Tambah Pelanggan Baru', <div class="field"><label>Nama Pelanggan</label><input id="fNama" value="${esc(existing ? existing.nama : '')}" ${existing ? 'readonly' : ''}></div> <div class="field"><label>Nomor WhatsApp (08...)</label><input id="fHp" value="${esc(existing ? existing.no_hp : '')}"></div> <div class="field"><label>Alamat / Catatan</label><input id="fAlamat" value="${esc(existing ? existing.alamat : '')}"></div> <button type="button" class="primary" style="width:100%;" id="fSaveCust">Simpan Pelanggan</button>);
-$('fSaveCust').onclick = async () => {
-const nama = $('fNama').value.trim(), no_hp = $('fHp').value.trim(), alamat = $('fAlamat').value.trim();
-if (!nama) return alert('Nama wajib diisi');
-isBusy = true; $('modalBg').hidden = true;
-if (existing) {
-const ids = existing.txs.map(t => t.id).join(',');
-if (ids) await fetch(${SUPABASE_URL}/rest/v1/piutang_transaksi?id=in.(${ids}), { method: 'PATCH', headers: HEADERS, body: JSON.stringify({ no_hp }) });
-const infoRow = existing.txs.find(t => t.tipe === 'INFO');
-if (infoRow) await fetch(${SUPABASE_URL}/rest/v1/piutang_transaksi?id=eq.${infoRow.id}, { method: 'PATCH', headers: HEADERS, body: JSON.stringify({ keterangan: alamat, no_hp }) });
-else await fetch(${SUPABASE_URL}/rest/v1/piutang_transaksi, { method: 'POST', headers: HEADERS, body: JSON.stringify([{ nama, no_hp, tipe: 'INFO', nominal: 0, tanggal: todayStr(), keterangan: alamat }]) });
-} else {
-await fetch(${SUPABASE_URL}/rest/v1/piutang_transaksi, { method: 'POST', headers: HEADERS, body: JSON.stringify([{ nama, no_hp, tipe: 'INFO', nominal: 0, tanggal: todayStr(), keterangan: alamat }]) });
-selectedName = nama;
-}
-isBusy = false; syncData();
-};
-}
-function openTxModal(tipe, defaultNama) {
-const custs = getCustomers();
-openModal(tipe === 'UTANG' ? 'Catat Utang Baru' : 'Terima Pembayaran', <div class="field"><label>Nama Pelanggan</label><input list="custDl" id="tNama" value="${esc(defaultNama || '')}" placeholder="Ketik atau pilih nama"><datalist id="custDl">${custs.map(c =>).join('')}</datalist></div> <div class="field"><label>Nominal (Rp)</label><input type="number" id="tNom" min="1"></div> <div class="field"><label>Tanggal</label><input type="date" id="tTgl" value="${todayStr()}"></div> ${tipe === 'UTANG' ? Jatuh Tempo (Opsional): ''} <div class="field"><label>${tipe === 'UTANG' ? 'Barang / Keterangan' : 'Metode / Catatan (Tunai/QRIS)'}</label><input id="tKet" placeholder="${tipe === 'UTANG' ? 'Contoh: cabai rawit 2 kg' : 'Contoh: QRIS / Tunai'}"></div> <button type="button" class="primary" style="width:100%;" id="tSave">Simpan ke Cloud</button>);
-$('tSave').onclick = async () => {
-const nama = $('tNama').value.trim(), nominal = Number($('tNom').value) || 0, tanggal = $('tTgl').value || todayStr();
-const jatuh_tempo = tipe === 'UTANG' ? ($('tTempo').value || '') : '';
-const keterangan = $('tKet').value.trim();
-if (!nama || nominal <= 0) return alert('Isi nama dan nominal dengan benar');
-const existing = custs.find(c => c.nama.toLowerCase() === nama.toLowerCase());
-isBusy = true; $('modalBg').hidden = true;
-await fetch(${SUPABASE_URL}/rest/v1/piutang_transaksi, {
-method: 'POST', headers: HEADERS,
-body: JSON.stringify([{ nama: existing ? existing.nama : nama, no_hp: existing ? existing.no_hp : '', tipe, nominal, tanggal, jatuh_tempo, keterangan }])
-});
-selectedName = existing ? existing.nama : nama;
-isBusy = false; syncData();
-};
-}
-$('btnUtang').onclick = () => openTxModal('UTANG', selectedName);
-$('btnBayar').onclick = () => openTxModal('BAYAR', selectedName);
-$('btnPelanggan').onclick = () => openCustModal(null);
-$('searchBox').oninput = renderAll;
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-t.classList.add('active');
-filterMode = t.dataset.filter;
-renderAll();
-});
-$('btnCsv').onclick = () => {
-const rows = [['Nama', 'No HP', 'Total Utang', 'Sudah Dibayar', 'Sisa Saldo', 'Jatuh Tempo']];
-getCustomers().forEach(c => rows.push([c.nama, c.no_hp, c.utang, c.bayar, c.saldo, c.nearestTempo]));
-const csv = rows.map(r => r.map(v => "${String(v || '').replace(/"/g, '""')}").join(',')).join('\n');
-const a = document.createElement('a');
-a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-a.download = 'ringkasan-piutang-thoyyiba.csv';
-a.click();
-};
-await syncData();
-setInterval(syncData, 4000);
+  });
+
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterStatus = btn.dataset.filter;
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-hfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-hfilter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterHist = btn.dataset.hfilter;
+      renderAll();
+    });
+  });
+
+  $('btnExportCsv').addEventListener('click', () => {
+    const custs = buildCustomers();
+    const lines = ['Nama Pelanggan,No HP,Alamat,Total Utang,Sudah Dibayar,Sisa Saldo Piutang,Jatuh Tempo'];
+    custs.forEach(c => {
+      lines.push(`"${c.nama}","${c.no_hp}","${c.alamat}",${c.totalUtang},${c.totalBayar},${c.saldo},"${c.nextTempo || ''}"`);
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Ringkasan_Piutang_Thoyyiba_Mubaroka.csv';
+    a.click();
+  });
+
+  await syncCloud();
+  setInterval(syncCloud, 3000);
 })();
+</script>
+</body>
+</html>
